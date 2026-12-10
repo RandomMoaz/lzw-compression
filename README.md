@@ -12,7 +12,7 @@
 
 **Fundamentals of Multimedia · Project 10**
 
-<img src="screenshots/1_encoding_steps.png" alt="Encoding steps tab" width="850">
+<img src="LZW_Project/screenshots/1_encoding_steps.png" alt="Encoding steps tab" width="850">
 
 </div>
 
@@ -30,7 +30,7 @@
 - [💾 The `.lzw` File Format](#-the-lzw-file-format)
 - [📁 Project Structure](#-project-structure)
 - [🧪 Running the Tests](#-running-the-tests)
-- [🛠️ Troubleshooting](#️-troubleshooting)
+- [🔧 Troubleshooting](#-troubleshooting)
 
 ---
 
@@ -72,27 +72,27 @@ Everything is written by hand in pure Python: encoder, decoder, bit packing and 
 ### 1️⃣ Encoding Steps
 Follow the encoder as it reads the input. Every row shows the match `w`, the next symbol `k`, the code sent, and the new dictionary entry. A plain-English explanation of the current step appears above the table.
 
-<img src="screenshots/1_encoding_steps.png" alt="Encoding steps" width="850">
+<img src="LZW_Project/screenshots/1_encoding_steps.png" alt="Encoding steps" width="850">
 
 ### 2️⃣ Dictionary
 The full dictionary: the initial entries plus every phrase learned while reading (you can hide the initial entries).
 
-<img src="screenshots/2_dictionary.png" alt="Dictionary" width="850">
+<img src="LZW_Project/screenshots/2_dictionary.png" alt="Dictionary" width="850">
 
 ### 3️⃣ Decoding Steps
 The decoder starts from the same initial dictionary and rebuilds it from the codes alone. 🟥 **Red rows** mark the famous special case: a code that is *not in the dictionary yet*, solved as `prev + first symbol of prev`.
 
-<img src="screenshots/3_decoding_steps.png" alt="Decoding steps" width="850">
+<img src="LZW_Project/screenshots/3_decoding_steps.png" alt="Decoding steps" width="850">
 
 ### 4️⃣ Compare & Metrics
 Before / after text, a ✔ **LOSSLESS** banner, every performance metric, a size comparison chart (original vs. fixed-length vs. LZW vs. entropy bound) and a curve showing how the ratio improves as LZW learns.
 
-<img src="screenshots/4_compare_metrics.png" alt="Compare and metrics" width="850">
+<img src="LZW_Project/screenshots/4_compare_metrics.png" alt="Compare and metrics" width="850">
 
 ### 5️⃣ Bit Stream
 What actually gets stored: output codes in decimal, the same codes as fixed-width binary, and the packed bytes (hex) written to the `.lzw` file.
 
-<img src="screenshots/5_bit_stream.png" alt="Bit stream" width="850">
+<img src="LZW_Project/screenshots/5_bit_stream.png" alt="Bit stream" width="850">
 
 ---
 
@@ -103,15 +103,22 @@ What actually gets stored: output codes in decimal, the same codes as fixed-widt
   - 🪟 Windows: tick **"Add python.exe to PATH"** during setup.
 - That's it! Tkinter comes with Python. No extra packages.
 
-### 2. Run it ▶️
+### 2. Get the code 📥
+```bash
+git clone https://github.com/RandomMoaz/lzw-compression.git
+cd lzw-compression/LZW_Project
+```
+Or click **Code → Download ZIP** on GitHub, extract it, and open the `LZW_Project` folder.
+
+### 3. Run it ▶️
 
 | OS | How |
 |---|---|
 | 🪟 **Windows** | Double-click `LZW_Simulator.py`, or run `python LZW_Simulator.py` |
 | 🍎 **macOS** / 🐧 **Linux** | `python3 LZW_Simulator.py` |
-| 💻 **VS Code / PyCharm** | Open `LZW_Simulator.py` and press **Run** |
+| 💻 **VS Code / PyCharm** | Open `LZW_Project/LZW_Simulator.py` and press **Run** |
 
-> ⚠️ Unzip the whole folder first, don't run it from inside the zip.
+> ⚠️ If you downloaded the ZIP, extract the whole folder first. Don't run it from inside the zip.
 >
 > 🐧 Linux only: if you see `No module named tkinter`, run `sudo apt install python3-tk`
 
@@ -208,28 +215,31 @@ A small custom binary format, packed by hand (big-endian):
 ## 📁 Project Structure
 
 ```
-LZW_Project/
-├── 🐍 LZW_Simulator.py       ← THE PROGRAM (everything in one file, run this)
-├── 📖 README.md              ← you are here
-├── 📂 samples/               ← test inputs
-│   ├── abracadabra.txt
-│   ├── image_row.txt
-│   ├── lab_ababab.txt
-│   ├── long_text.txt
-│   ├── random.txt
-│   ├── sentence.txt
-│   ├── sentence.lzw          ← open with "Open .lzw file and decompress…"
-│   └── tobeornot.txt
-├── 📂 screenshots/           ← pictures of every tab
-└── 📂 source_code/           ← same program split into modules, for reading
-    ├── ⚙️ lzw_core.py        ← algorithm: encoder, decoder, dictionary, file format, metrics
-    ├── 🖥️ lzw_gui.py         ← the Tkinter window
-    └── 🧪 test_lzw.py        ← 10 unit tests
+lzw-compression/
+├── 📖 README.md                  ← you are here
+└── 📂 LZW_Project/
+    ├── 🐍 LZW_Simulator.py       ← THE PROGRAM (everything in one file, run this)
+    ├── 📂 samples/               ← test inputs
+    │   ├── abracadabra.txt
+    │   ├── image_row.txt
+    │   ├── lab_ababab.txt
+    │   ├── long_text.txt
+    │   ├── random.txt
+    │   ├── sentence.txt
+    │   ├── sentence.lzw          ← open with "Open .lzw file and decompress…"
+    │   └── tobeornot.txt
+    ├── 📂 screenshots/           ← pictures of every tab
+    └── 📂 source_code/           ← same program split into modules, for reading
+        ├── ⚙️ lzw_core.py        ← algorithm: encoder, decoder, dictionary, file format, metrics
+        ├── 🖥️ lzw_gui.py         ← the Tkinter window
+        └── 🧪 test_lzw.py        ← 10 unit tests
 ```
 
 ---
 
 ## 🧪 Running the Tests
+
+From inside the `LZW_Project` folder:
 
 ```bash
 python source_code/test_lzw.py
@@ -253,7 +263,7 @@ The tests cover:
 
 ---
 
-## 🛠️ Troubleshooting
+## 🔧 Troubleshooting
 
 | Problem | Fix |
 |---|---|
